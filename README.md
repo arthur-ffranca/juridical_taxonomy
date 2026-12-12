@@ -1,4 +1,36 @@
-# ZELLU — Documentação do DE-PARA de movimentações processuais
+# ZELLU — Ontologia de movimentações processuais
+
+Site: https://arthur-ffranca.github.io/juridical_taxonomy/
+
+## Estado atual (12/12/2026, revisão jurídica R3)
+
+O site mostra a ontologia como está em produção no serviço da Zellu:
+
+- **Linha do tempo de 9 etapas:** início, comunicação, instrução, decisão, julgamento, recurso, trânsito em julgado,
+  cumprimento e encerramento. Fora da ordem: "em conhecimento" (vem da classe, sem ponto exato) e "não classificado".
+- **Como a etapa é decidida**, pelo último movimento, nesta ordem: código TPU que fixa a etapa (também o ligado a um
+  texto sem código); texto do tribunal já classificado; fase pela classe processual; senão, não classificado.
+- **227 códigos TPU com posição** (166 fixam uma etapa, 61 não fixam sozinhos). Decisões de 12/12: despacho e mero
+  expediente não mudam a fase (CPC 203 §3º, 1.001); trânsito em julgado é marco próprio (CPC 502, 513).
+- **DE-PARA entre 91 tribunais:** só o mesmo código TPU é equivalência (confiança alta); sem ele, o nome oficial do CNJ
+  quando existe (confiança baixa). As 23 pontes JEV entre códigos diferentes estão desligadas.
+- **302 classes processuais com fase** pelo ramo da árvore oficial do CNJ: 151 em conhecimento, 72 recurso, 79 cumprimento.
+
+### Arquivos do site
+
+| Arquivo | O que é |
+|---|---|
+| `index.html`, `assets/` | Página estática, sem build, nas cores e fontes de zellu.com.br |
+| `data/ontologia.json` | Etapa de cada código TPU, regras da R3 e fase por classe (gerado do serviço da ontologia) |
+| `depara_consulta.json` | DE-PARA entre os 91 tribunais (o mesmo arquivo usado em produção) |
+
+Os textos dos tribunais usados na classificação não estão aqui: em produção eles ficam só como hash, porque podem ter
+nome de parte ou de magistrado.
+
+---
+
+## Histórico: como o DE-PARA foi construído
+
 
 Este documento descreve, passo a passo, o trabalho realizado para construir uma inteligência de **DE-PARA** de movimentações entre tribunais brasileiros: fontes usadas, papel do **JEV**, equivalências, cobertura dos 91 tribunais, interface, esboço de **início → fim** e o que foi obtido ao final.
 

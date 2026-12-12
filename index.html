@@ -1,36 +1,124 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>ZELLU · Taxonomia processual</title>
-    <meta name="description" content="DE-PARA de movimentações entre tribunais brasileiros" />
-    <link rel="icon" href="./favicon.ico" type="image/x-icon" sizes="16x16" />
-    <link rel="stylesheet" href="./_next/static/css/10b8285554e875d4.css" data-precedence="next" />
-    <link rel="stylesheet" href="./_next/static/css/eab42eb7ba1ba901.css" data-precedence="next" />
-    <script src="./_next/static/chunks/polyfills-42372ed130431b0a.js" nomodule=""></script>
-  </head>
-  <body>
-    <main id="__next"></main>
-    <script>
-      (self.__next_f = self.__next_f || []).push([0]);
-      self.__next_f.push([2, null]);
-      self.__next_f.push([1, `2:I[9107,[],"ClientPageRoot"]
-3:I[6572,["931","static/chunks/app/page-865fe49f5a0787f5.js"],"default",1]
-4:I[4707,[],""]
-5:I[6423,[],""]
-0:["FlHKwhKEjsWB3qGwRfgDv",[[["",{"children":["__PAGE__",{}]},"$undefined","$undefined",true],["",{"children":["__PAGE__",{},[["$L1",["$","$L2",null,{"props":{"params":{},"searchParams":{}},"Component":"$3"}],null],null],null]},[[[["$","link","0",{"rel":"stylesheet","href":"./_next/static/css/10b8285554e875d4.css","precedence":"next","crossOrigin":"$undefined"}]],["$","html",null,{"lang":"pt-BR","children":["$","body",null,{"children":["$","$L4",null,{"parallelRouterKey":"children","segmentPath":["children"],"error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L5",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":[["$","title",null,{"children":"404: This page could not be found."}],["$","div",null,{"style":{"fontFamily":"system-ui,\\"Segoe UI\\",Roboto,Helvetica,Arial,sans-serif,\\"Apple Color Emoji\\",\\"Segoe UI Emoji\\"","height":"100vh","textAlign":"center","display":"flex","flexDirection":"column","alignItems":"center","justifyContent":"center"},"children":["$","div",null,{"children":[["$","style",null,{"dangerouslySetInnerHTML":{"__html":"body{color:#000;background:#fff;margin:0}.next-error-h1{border-right:1px solid rgba(0,0,0,.3)}@media (prefers-color-scheme:dark){body{color:#fff;background:#000}.next-error-h1{border-right:1px solid rgba(255,255,255,.3)}}"}}],["$","h1",null,{"className":"next-error-h1","style":{"display":"inline-block","margin":"0 20px 0 0","padding":"0 23px 0 0","fontSize":24,"fontWeight":500,"verticalAlign":"top","lineHeight":"49px"},"children":"404"}],["$","div",null,{"style":{"display":"inline-block"},"children":["$","h2",null,{"style":{"fontSize":14,"fontWeight":400,"lineHeight":"49px","margin":0},"children":"This page could not be found."}]}]]}]}]],"notFoundStyles":[]}]}]}]],null],null],["$L6",null]]]]
-6:[["$","meta","0",{"name":"viewport","content":"width=device-width, initial-scale=1"}],["$","meta","1",{"charSet":"utf-8"}],["$","title","2",{"children":"ZELLU · Taxonomia processual"}],["$","meta","3",{"name":"description","content":"DE-PARA de movimentações entre tribunais brasileiros"}],["$","link","4",{"rel":"icon","href":"./favicon.ico","type":"image/x-icon","sizes":"16x16"}]]
-1:null
-`]);
-    </script>
-    <script src="./_next/static/chunks/webpack-4a5ed6e820c9364b.js" async=""></script>
-    <script src="./_next/static/chunks/fd9d1056-ef190f3fe912d710.js" async=""></script>
-    <script src="./_next/static/chunks/framework-f66176bb897dc684.js" async=""></script>
-    <script src="./_next/static/chunks/main-16d1e1b27c95ecec.js" async=""></script>
-    <script src="./_next/static/chunks/pages/_app-72b849fbd24ac258.js" async=""></script>
-    <script src="./_next/static/chunks/main-app-54c400e4ec0f59c6.js" async=""></script>
-    <script src="./_next/static/chunks/app/layout-b847e05d806fcc27.js" async=""></script>
-    <script src="./_next/static/chunks/app/page-865fe49f5a0787f5.js" async=""></script>
-  </body>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zellu · Ontologia de movimentações processuais</title>
+<meta name="description" content="Como a Zellu decide em que etapa um processo está e como traduz uma movimentação entre os 91 tribunais.">
+<link rel="icon" href="favicon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:opsz,wght@6..144,100..1000&display=swap">
+<link rel="stylesheet" href="https://use.typekit.net/agm4lwh.css">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header class="topo">
+  <div class="topo-dentro">
+    <a class="marca" href="#inicio">zellu<span>.</span></a>
+    <nav class="abas" aria-label="Seções">
+      <a href="#inicio" data-aba="inicio">Visão geral</a>
+      <a href="#linha" data-aba="linha">Linha do tempo</a>
+      <a href="#depara" data-aba="depara">DE-PARA</a>
+      <a href="#classes" data-aba="classes">Classes</a>
+      <a href="#api" data-aba="api">API</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <!-- VISÃO GERAL -->
+  <section id="inicio" class="aba">
+    <div class="hero">
+      <p class="sobretitulo">Ontologia de movimentações processuais · versão de 12/12/2026</p>
+      <h1>Em que etapa o processo está, <em>em qualquer tribunal</em>.</h1>
+      <p class="lead">Cada tribunal dá nomes diferentes ao mesmo andamento. A ontologia da Zellu lê o último movimento de um processo,
+        diz em que etapa da linha do tempo ele está e traduz o movimento para o vocabulário do tribunal de quem consulta.</p>
+    </div>
+
+    <div class="numeros" id="numeros"></div>
+
+    <h2>Como a etapa é decidida</h2>
+    <p class="texto">A etapa vem do <strong>último movimento</strong> do processo. A ontologia tenta, nesta ordem, e para na primeira que responde:</p>
+    <ol class="passos">
+      <li><span class="n">1</span><div><strong>O código do movimento.</strong> Se o código nacional (tabela TPU do CNJ) fixa uma etapa, ela vale.
+        Também vale para o andamento que chega só com texto, quando esse texto já foi ligado a um código.</div></li>
+      <li><span class="n">2</span><div><strong>O texto do tribunal.</strong> Frases frequentes já classificadas pelo sentido dão a etapa quando o código sozinho não dá.</div></li>
+      <li><span class="n">3</span><div><strong>A classe do processo.</strong> Se o movimento não diz nada, a classe diz a fase: recurso, cumprimento ou em conhecimento.
+        É uma indicação, e a tela mostra assim (em hachurado).</div></li>
+      <li><span class="n">4</span><div><strong>Sem posição.</strong> Se nada disso responde, o processo fica como <em>não classificado</em> (tem código, mas o código não diz a etapa) ou <em>sem posição</em> (só texto, ainda não classificado). A ontologia não chuta uma etapa. O processo sem nenhum andamento aparece como <em>início</em>, porque acabou de ser distribuído.</div></li>
+    </ol>
+
+    <h2>Regras da revisão jurídica</h2>
+    <div class="cartoes-regra" id="regras"></div>
+
+    <p class="nota">A etapa é indicativa: mostra onde o processo está pelo último andamento registrado, não substitui a leitura dos autos.</p>
+  </section>
+
+  <!-- LINHA DO TEMPO -->
+  <section id="linha" class="aba" hidden>
+    <h2 class="titulo-aba">Linha do tempo</h2>
+    <p class="texto">Nove etapas, do início ao encerramento. Clique numa etapa para ver os códigos de movimento que levam o processo até ela.</p>
+    <div class="trilho" id="trilho" role="tablist" aria-label="Etapas"></div>
+    <div class="extras" id="extras"></div>
+    <div class="painel" id="painel-etapa" aria-live="polite"></div>
+  </section>
+
+  <!-- DE-PARA -->
+  <section id="depara" class="aba" hidden>
+    <h2 class="titulo-aba">DE-PARA entre tribunais</h2>
+    <p class="texto">Escolha o tribunal de origem e o movimento. A ontologia mostra como cada tribunal chama esse movimento e em que etapa ele deixa o processo.</p>
+    <div class="form">
+      <label>Tribunal de origem<select id="dp-origem"></select></label>
+      <label class="largo">Movimento<input id="dp-busca" type="search" placeholder="Digite o nome ou o código" autocomplete="off"></label>
+    </div>
+    <ul class="sugestoes" id="dp-sugestoes" role="listbox"></ul>
+    <div id="dp-resultado" aria-live="polite"></div>
+    <p class="nota">Só o mesmo código TPU conta como equivalência (confiança alta). Quando o tribunal de destino não usa o código, aparece o nome oficial do CNJ, se existir
+      (confiança baixa); senão, nada. As 23 pontes por semelhança de sentido entre códigos diferentes estão desligadas desde a revisão de 12/12/2026.</p>
+  </section>
+
+  <!-- CLASSES -->
+  <section id="classes" class="aba" hidden>
+    <h2 class="titulo-aba">Fase pela classe do processo</h2>
+    <p class="texto">Quando o último movimento não fixa a etapa, a classe processual indica a fase. A fase vem do ramo da árvore oficial de classes do CNJ em que a classe está.</p>
+    <div class="numeros" id="classes-numeros"></div>
+    <div class="tabela-rolagem"><table class="tabela" id="classes-ramos"><thead><tr><th>Ramo da árvore do CNJ</th><th>Fase</th></tr></thead><tbody></tbody></table></div>
+    <p class="nota">A fase pela classe é contexto, não posição exata: na resposta da API ela vem com <code>posicao_por: "classe"</code>.</p>
+  </section>
+
+  <!-- API -->
+  <section id="api" class="aba" hidden>
+    <h2 class="titulo-aba">Como o produto usa</h2>
+    <p class="texto">A ontologia roda como um serviço da Zellu, que lê a base de processos e devolve cada processo já com a etapa.</p>
+    <div class="tabela-rolagem"><table class="tabela">
+      <thead><tr><th>Rota</th><th>O que devolve</th></tr></thead>
+      <tbody>
+        <tr><td><code>GET /consulta?oab=SP0123456</code></td><td>Os processos de uma OAB, cada um com a etapa e a data do último movimento</td></tr>
+        <tr><td><code>GET /timeline?oab=SP0123456</code></td><td>Os mesmos processos agrupados por dia do último movimento, com os de data futura e os sem data à parte</td></tr>
+        <tr><td><code>GET /processo?cnj=…</code></td><td>Um processo pelo número CNJ, com ou sem pontuação; 404 quando não está na base, 422 quando o número não tem 20 dígitos</td></tr>
+        <tr><td><code>GET /depara?origem=TJMG&amp;codigo=…&amp;destino=TJSP</code></td><td>A tradução de um movimento para outro tribunal</td></tr>
+        <tr><td><code>GET /saude</code></td><td>Se o serviço está de pé</td></tr>
+      </tbody>
+    </table></div>
+    <h3>Campos de etapa em cada processo</h3>
+    <div class="tabela-rolagem"><table class="tabela">
+      <thead><tr><th>Campo</th><th>Significado</th></tr></thead>
+      <tbody>
+        <tr><td><code>etapa</code>, <code>etapa_nome</code></td><td>A etapa (código interno e nome para a tela)</td></tr>
+        <tr><td><code>ordem</code></td><td>Posição de 1 (início) a 9 (encerramento); vazio para "em conhecimento", "não classificado" e "sem posição"</td></tr>
+        <tr><td><code>posicao_por</code></td><td>De onde veio: <code>codigo</code>, <code>codigo_ligado</code>, <code>texto</code> ou <code>classe</code></td></tr>
+        <tr><td><code>data</code></td><td>Data do último movimento; mostrar sempre junto da etapa</td></tr>
+        <tr><td><code>traducao</code></td><td>O nome do movimento no tribunal de quem consulta, com a confiança; só vem quando a chamada informa <code>tribunal=</code></td></tr>
+      </tbody>
+    </table></div>
+  </section>
+</main>
+
+<footer class="rodape">
+  <p>Zellu · ontologia de movimentações processuais. Fontes: DataJud e TPU/SGT do CNJ, base de processos da Zellu, revisão jurídica R3 de 12/12/2026.</p>
+</footer>
+
+<script src="assets/app.js"></script>
+</body>
 </html>
