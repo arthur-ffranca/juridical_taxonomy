@@ -25,6 +25,8 @@
                "decisao 2026-12-12": "decisão de 12/12", "tres diferentes": "3 respostas diferentes" };
 
   var ONT = null, DP = null;
+  var VERSAO = (document.currentScript && document.currentScript.src.split("?v=")[1]) || "";
+  function comVersao(u) { return VERSAO ? u + "?v=" + VERSAO : u; }
 
   function el(tag, attrs, filhos) {
     var n = document.createElement(tag);
@@ -249,10 +251,10 @@
   function falha(msg) {
     document.querySelectorAll(".aba").forEach(function (s) { s.appendChild(el("p", { classe: "nota", texto: msg })); });
   }
-  fetch("data/ontologia.json").then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+  fetch(comVersao("data/ontologia.json")).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
     .then(function (j) {
       ONT = j; visaoGeral(); linhaDoTempo(); classes();
-      return fetch("depara_consulta.json").then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); });
+      return fetch(comVersao("depara_consulta.json")).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); });
     })
     .then(function (j) { DP = j; preparaDepara(); })
     .catch(function (e) { falha("Não foi possível carregar os dados (" + e.message + "). Abra a página por um servidor, não direto do arquivo."); });
