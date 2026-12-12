@@ -198,20 +198,52 @@
       el("span", null, ["Etapa: ", el("span", { classe: "selo etapa-selo", texto: etapaTxt })])
     ]));
     var oficial = conceitos[cod] ? conceitos[cod].nome : null;  // igual a traduz(): só o nome oficial dos conceitos compartilhados
+    var destinos = Object.keys(movPorTrib).sort(function (a, b) { return a.localeCompare(b, "pt-BR", { numeric: true }); }).filter(function (t) { return t !== origem; });
+    var com = destinos.filter(function (t) { return !!movPorTrib[t][cod]; });
+
+    // destaque: em quais tribunais existe a correlação (o mesmo código TPU)
+    var bloco = el("div", { classe: "correlacao" }, [
+      el("h3", { texto: "Correlação em " + com.length + " de " + destinos.length + " tribunais" }),
+      el("p", { texto: com.length
+        ? "Em laranja, os tribunais que usam o mesmo código TPU: ali o movimento tem equivalência de confiança alta. Os apagados não usam esse código."
+        : "Nenhum outro tribunal usa esse código TPU: não há equivalência de confiança alta." })
+    ]);
+    RAMOS.forEach(function (r) {
+      var ts = destinos.filter(r.teste);
+      if (!ts.length) return;
+      var n = ts.filter(function (t) { return !!movPorTrib[t][cod]; }).length;
+      var chips = el("div", { classe: "chips-trib" });
+      ts.forEach(function (t) {
+        var tem = !!movPorTrib[t][cod];
+        chips.appendChild(el("span", { classe: "trib" + (tem ? " tem" : ""), texto: t, title: tem ? t + ": " + movPorTrib[t][cod].nome : t + ": não usa este código" }));
+      });
+      bloco.appendChild(el("div", { classe: "ramo" }, [el("div", { classe: "ramo-nome" }, [r.nome + " ", el("small", { texto: n + " de " + ts.length })]), chips]));
+    });
+    alvo.appendChild(bloco);
+
+    // tabela: primeiro os tribunais com correlação
     var tb = el("tbody");
-    Object.keys(movPorTrib).sort().forEach(function (t) {
-      if (t === origem) return;
+    com.concat(destinos.filter(function (t) { return com.indexOf(t) < 0; })).forEach(function (t) {
       var m = movPorTrib[t][cod];
       var nome, conf;
       if (m) { nome = m.nome; conf = "alta"; }
       else if (oficial) { nome = oficial + " (nome oficial CNJ)"; conf = "baixa"; }
       else { nome = "—"; conf = null; }
-      tb.appendChild(el("tr", null, [el("td", { texto: t }), el("td", { texto: nome }), el("td", null, [selo(conf)])]));
+      tb.appendChild(el("tr", m ? { classe: "linha-tem" } : null, [el("td", { texto: t }), el("td", { texto: nome }), el("td", null, [selo(conf)])]));
     });
     alvo.appendChild(el("div", { classe: "tabela-rolagem" }, [el("table", { classe: "tabela" }, [
       el("thead", null, [el("tr", null, ["Tribunal de destino", "Como ele chama", "Confiança"].map(function (h) { return el("th", { texto: h }); }))]), tb
     ])]));
   }
+
+  var RAMOS = [
+    { nome: "Tribunais superiores", teste: function (t) { return /^(STF|STJ|STM|TST|TSE)$/.test(t); } },
+    { nome: "Justiça estadual", teste: function (t) { return /^TJ/.test(t) && !/^TJM(MG|RS|SP)$/.test(t); } },
+    { nome: "Justiça militar estadual", teste: function (t) { return /^TJM(MG|RS|SP)$/.test(t); } },
+    { nome: "Justiça federal", teste: function (t) { return /^TRF/.test(t); } },
+    { nome: "Justiça do trabalho", teste: function (t) { return /^TRT/.test(t); } },
+    { nome: "Justiça eleitoral", teste: function (t) { return /^TRE/.test(t); } }
+  ];
 
   /* carga */
   function falha(msg) {
