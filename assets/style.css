@@ -123,6 +123,12 @@ select:focus, input:focus { outline: 2px solid var(--laranja); outline-offset: 1
 .trib { font-size: .8rem; font-weight: 600; padding: .2rem .6rem; border-radius: 999px; border: 1px solid var(--borda); color: var(--texto-apagado); opacity: .75; }
 .trib.tem { background: var(--laranja); border-color: var(--laranja); color: #1f0e00; opacity: 1; }
 .tabela tr.linha-tem td:first-child { box-shadow: inset 3px 0 0 var(--laranja); font-weight: 600; }
+.ver-trib { font: inherit; font-size: .82rem; font-weight: 600; white-space: nowrap; background: none; border: 1px solid var(--laranja); color: var(--laranja-forte); border-radius: 999px; padding: .2rem .7rem; cursor: pointer; }
+.ver-trib:hover, .ver-trib[aria-expanded="true"] { background: var(--laranja); color: #1f0e00; }
+.tabela tr.linha-aberta > td { background: var(--apagado); padding: .8rem; }
+.tabela tr.linha-aberta .correlacao { margin: 0; }
+.tabela tr.clicavel { cursor: pointer; }
+.tabela tr.clicavel:hover td, .tabela tr.clicavel:focus td { background: var(--laranja-suave); }
 .rodape { border-top: 1px solid var(--borda); color: var(--texto-apagado); font-size: .85rem; }
 .rodape p { max-width: 1080px; margin: 0 auto; padding: 1.5rem; }
 
