@@ -24,7 +24,8 @@
   var COMO = { "unanime": "3 de 3 modelos", "maioria 2de3": "2 de 3 modelos", "revisao conservadora": "revisão conservadora",
                "decisao 2026-12-12": "decisão de 12/12", "tres diferentes": "3 respostas diferentes" };
 
-  var ONT = null, DP = null;
+  var ONT = null, DP = null, esperandoDP = [];
+  function quandoDP(f) { if (DP) f(); else esperandoDP.push(f); }
   var VERSAO = (document.currentScript && document.currentScript.src.split("?v=")[1]) || "";
   function comVersao(u) { return VERSAO ? u + "?v=" + VERSAO : u; }
 
@@ -117,6 +118,7 @@
     p.textContent = "";
     p.appendChild(el("h3", { texto: e.nome }));
     p.appendChild(el("p", { texto: e.desc }));
+    if (id !== "conhecimento") p.appendChild(el("p", { texto: "Clique em \"ver tribunais\" para ver em quais tribunais o mesmo movimento existe, com o nome que cada um usa." }));
     if (id === "conhecimento") {
       p.appendChild(el("p", { texto: "Veja a aba Classes para os ramos da árvore do CNJ que levam a esta fase." }));
       return;
@@ -125,16 +127,28 @@
       .sort(function (a, b) { return (b.tribunais - a.tribunais) || (a.nome || "").localeCompare(b.nome || ""); });
     var tb = el("tbody");
     lista.forEach(function (x) {
-      tb.appendChild(el("tr", null, [
+      var abrir = el("button", { classe: "ver-trib", type: "button", "aria-expanded": "false", texto: "ver tribunais" });
+      var linha = el("tr", null, [
         el("td", null, [el("code", { texto: x.codigo })]),
         el("td", null, [el("div", { texto: x.nome || "—" }), x.caminho ? el("small", { texto: x.caminho, style: "color:var(--texto-apagado)" }) : null]),
         el("td", { texto: x.tribunais ? String(x.tribunais) : "—" }),
         el("td", null, [selo(x.conf)]),
-        el("td", { texto: COMO[x.como] || x.como || "—" })
-      ]));
+        el("td", { texto: COMO[x.como] || x.como || "—" }),
+        el("td", null, [abrir])
+      ]);
+      tb.appendChild(linha);
+      var aberta = null;
+      abrir.addEventListener("click", function () {
+        if (aberta) { aberta.remove(); aberta = null; abrir.setAttribute("aria-expanded", "false"); abrir.textContent = "ver tribunais"; return; }
+        var conteudo = DP ? blocoCorrelacao(x.codigo, null) : el("p", { texto: "Carregando os tribunais…" });
+        if (!DP) quandoDP(function () { if (conteudo.isConnected) conteudo.replaceWith(blocoCorrelacao(x.codigo, null)); });
+        aberta = el("tr", { classe: "linha-aberta" }, [el("td", { colspan: "6" }, [conteudo])]);
+        linha.after(aberta);
+        abrir.setAttribute("aria-expanded", "true"); abrir.textContent = "fechar";
+      });
     });
     var t = el("table", { classe: "tabela" }, [
-      el("thead", null, [el("tr", null, ["Código TPU", "Movimento", "Tribunais que usam", "Confiança", "Como foi decidido"].map(function (h) { return el("th", { texto: h }); }))]),
+      el("thead", null, [el("tr", null, ["Código TPU", "Movimento", "Tribunais que usam", "Confiança", "Como foi decidido", ""].map(function (h) { return el("th", { texto: h }); }))]),
       tb
     ]);
     p.appendChild(el("div", { classe: "tabela-rolagem" }, [t]));
@@ -168,7 +182,35 @@
     sel.value = tribs.indexOf("TJSP") >= 0 ? "TJSP" : tribs[0];
     var busca = document.getElementById("dp-busca");
     busca.addEventListener("input", sugere);
-    sel.addEventListener("change", function () { sugere(); document.getElementById("dp-resultado").textContent = ""; });
+    sel.addEventListener("change", function () { busca.value = ""; sugere(); listaInicial(); });
+    listaInicial();
+  }
+
+  function listaInicial() {
+    var origem = document.getElementById("dp-origem").value, alvo = document.getElementById("dp-resultado");
+    alvo.textContent = "";
+    var itens = Object.keys(movPorTrib[origem] || {}).map(function (c) { return movPorTrib[origem][c]; })
+      .map(function (it) { var c = String(it.codigo); return { it: it, n: conceitos[c] ? conceitos[c].tribunais.length : 1 }; })
+      .sort(function (a, b) { return (b.n - a.n) || ((b.it.count || 0) - (a.it.count || 0)); }).slice(0, 40);
+    alvo.appendChild(el("h3", { texto: "Movimentos de " + origem + " mais presentes nos outros tribunais" }));
+    alvo.appendChild(el("p", { classe: "texto", texto: "Clique num movimento para ver o DE-PARA completo, ou busque acima." }));
+    var tb = el("tbody");
+    itens.forEach(function (x) {
+      var c = String(x.it.codigo), pos = etapaPorCodigo[c];
+      var tr = el("tr", { classe: "clicavel", tabindex: "0" }, [
+        el("td", null, [el("code", { texto: c })]),
+        el("td", { texto: x.it.nome }),
+        el("td", null, [el("span", { classe: "selo " + (pos && pos.etapa !== "nao_classificado" ? "etapa-selo" : "baixa"), texto: pos ? (NOME_ETAPA[pos.etapa] || pos.etapa) : "sem posição" })]),
+        el("td", { texto: String(x.n) + " de 91" })
+      ]);
+      var abre = function () { document.getElementById("dp-busca").value = x.it.nome; resultado(origem, c); window.scrollTo(0, alvo.offsetTop - 90); };
+      tr.addEventListener("click", abre);
+      tr.addEventListener("keydown", function (ev) { if (ev.key === "Enter") abre(); });
+      tb.appendChild(tr);
+    });
+    alvo.appendChild(el("div", { classe: "tabela-rolagem" }, [el("table", { classe: "tabela" }, [
+      el("thead", null, [el("tr", null, ["Código TPU", "Movimento em " + origem, "Etapa", "Tribunais com o código"].map(function (h) { return el("th", { texto: h }); }))]), tb
+    ])]));
   }
 
   function sem(s) { return String(s || "").normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase(); }
@@ -195,33 +237,17 @@
     var alvo = document.getElementById("dp-resultado"), mov = movPorTrib[origem][cod], pos = etapaPorCodigo[cod];
     alvo.textContent = "";
     var etapaTxt = pos ? (NOME_ETAPA[pos.etapa] || pos.etapa) : "sem posição pelo código";
+    var voltar = el("button", { classe: "chip", type: "button", texto: "← todos os movimentos" });
+    voltar.addEventListener("click", function () { document.getElementById("dp-busca").value = ""; listaInicial(); });
+    alvo.appendChild(el("p", null, [voltar]));
     alvo.appendChild(el("div", { classe: "resumo" }, [
       el("b", { texto: mov.nome }), el("span", { texto: origem + " · código TPU " + cod }),
-      el("span", null, ["Etapa: ", el("span", { classe: "selo etapa-selo", texto: etapaTxt })])
+      el("span", null, ["Etapa: ", el("span", { classe: "selo " + (pos && pos.etapa !== "nao_classificado" ? "etapa-selo" : "baixa"), texto: etapaTxt })])
     ]));
     var oficial = conceitos[cod] ? conceitos[cod].nome : null;  // igual a traduz(): só o nome oficial dos conceitos compartilhados
     var destinos = Object.keys(movPorTrib).sort(function (a, b) { return a.localeCompare(b, "pt-BR", { numeric: true }); }).filter(function (t) { return t !== origem; });
     var com = destinos.filter(function (t) { return !!movPorTrib[t][cod]; });
-
-    // destaque: em quais tribunais existe a correlação (o mesmo código TPU)
-    var bloco = el("div", { classe: "correlacao" }, [
-      el("h3", { texto: "Correlação em " + com.length + " de " + destinos.length + " tribunais" }),
-      el("p", { texto: com.length
-        ? "Em laranja, os tribunais que usam o mesmo código TPU: ali o movimento tem equivalência de confiança alta. Os apagados não usam esse código."
-        : "Nenhum outro tribunal usa esse código TPU: não há equivalência de confiança alta." })
-    ]);
-    RAMOS.forEach(function (r) {
-      var ts = destinos.filter(r.teste);
-      if (!ts.length) return;
-      var n = ts.filter(function (t) { return !!movPorTrib[t][cod]; }).length;
-      var chips = el("div", { classe: "chips-trib" });
-      ts.forEach(function (t) {
-        var tem = !!movPorTrib[t][cod];
-        chips.appendChild(el("span", { classe: "trib" + (tem ? " tem" : ""), texto: t, title: tem ? t + ": " + movPorTrib[t][cod].nome : t + ": não usa este código" }));
-      });
-      bloco.appendChild(el("div", { classe: "ramo" }, [el("div", { classe: "ramo-nome" }, [r.nome + " ", el("small", { texto: n + " de " + ts.length })]), chips]));
-    });
-    alvo.appendChild(bloco);
+    alvo.appendChild(blocoCorrelacao(cod, origem));
 
     // tabela: primeiro os tribunais com correlação
     var tb = el("tbody");
@@ -236,6 +262,30 @@
     alvo.appendChild(el("div", { classe: "tabela-rolagem" }, [el("table", { classe: "tabela" }, [
       el("thead", null, [el("tr", null, ["Tribunal de destino", "Como ele chama", "Confiança"].map(function (h) { return el("th", { texto: h }); }))]), tb
     ])]));
+  }
+
+  // em quais tribunais existe a correlação (o mesmo código TPU); origem = null mostra todos
+  function blocoCorrelacao(cod, origem) {
+    var destinos = Object.keys(movPorTrib).sort(function (a, b) { return a.localeCompare(b, "pt-BR", { numeric: true }); }).filter(function (t) { return t !== origem; });
+    var com = destinos.filter(function (t) { return !!movPorTrib[t][cod]; });
+    var bloco = el("div", { classe: "correlacao" }, [
+      el("h3", { texto: (origem ? "Correlação em " : "Presente em ") + com.length + " de " + destinos.length + " tribunais" }),
+      el("p", { texto: com.length
+        ? "Em laranja, os tribunais que usam o mesmo código TPU: ali o movimento tem equivalência de confiança alta. Passe o mouse para ver o nome que cada um usa. Os apagados não usam esse código."
+        : "Nenhum " + (origem ? "outro " : "") + "tribunal usa esse código TPU: não há equivalência de confiança alta." })
+    ]);
+    RAMOS.forEach(function (r) {
+      var ts = destinos.filter(r.teste);
+      if (!ts.length) return;
+      var n = ts.filter(function (t) { return !!movPorTrib[t][cod]; }).length;
+      var chips = el("div", { classe: "chips-trib" });
+      ts.forEach(function (t) {
+        var tem = !!movPorTrib[t][cod];
+        chips.appendChild(el("span", { classe: "trib" + (tem ? " tem" : ""), texto: t, title: tem ? t + ": " + movPorTrib[t][cod].nome : t + ": não usa este código" }));
+      });
+      bloco.appendChild(el("div", { classe: "ramo" }, [el("div", { classe: "ramo-nome" }, [r.nome + " ", el("small", { texto: n + " de " + ts.length })]), chips]));
+    });
+    return bloco;
   }
 
   var RAMOS = [
@@ -256,6 +306,6 @@
       ONT = j; visaoGeral(); linhaDoTempo(); classes();
       return fetch(comVersao("depara_consulta.json")).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); });
     })
-    .then(function (j) { DP = j; preparaDepara(); })
+    .then(function (j) { DP = j; preparaDepara(); esperandoDP.splice(0).forEach(function (f) { f(); }); })
     .catch(function (e) { falha("Não foi possível carregar os dados (" + e.message + "). Abra a página por um servidor, não direto do arquivo."); });
 })();
