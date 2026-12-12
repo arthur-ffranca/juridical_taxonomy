@@ -24,6 +24,10 @@ O site mostra a ontologia como está em produção no serviço da Zellu:
 | `data/ontologia.json` | Etapa de cada código TPU, regras da R3 e fase por classe (gerado do serviço da ontologia) |
 | `depara_consulta.json` | DE-PARA entre os 91 tribunais (o mesmo arquivo usado em produção) |
 
+**Ao atualizar o site:** troque o número depois de `?v=` em `index.html` (CSS e JS) e em `404.html`, o mesmo nos três lugares.
+O GitHub Pages deixa cada arquivo no cache do navegador por até 10 minutos; com o número novo, o navegador busca o CSS, o JS e
+os dados novos assim que recebe a página nova. A própria página (`index.html`) ainda pode levar até 10 minutos para chegar.
+
 Os textos dos tribunais usados na classificação não estão aqui: em produção eles ficam só como hash, porque podem ter
 nome de parte ou de magistrado.
 
