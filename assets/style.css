@@ -113,6 +113,16 @@ select:focus, input:focus { outline: 2px solid var(--laranja); outline-offset: 1
 .resumo { display: flex; flex-wrap: wrap; gap: 1rem; align-items: center; background: var(--creme); border-radius: var(--raio-p); padding: 1rem 1.2rem; margin-bottom: 1rem; }
 .resumo b { font-size: 1.1rem; }
 
+.correlacao { background: var(--cartao); border: 1px solid var(--borda); border-radius: var(--raio); padding: 1.3rem 1.5rem; margin-bottom: 1.2rem; }
+.correlacao h3 { margin: 0 0 .3rem; }
+.correlacao > p { margin: 0 0 1rem; color: var(--texto-apagado); font-size: .93rem; }
+.ramo { margin-top: .9rem; }
+.ramo-nome { font-weight: 600; font-size: .9rem; margin-bottom: .35rem; }
+.ramo-nome small { font-weight: 400; color: var(--texto-apagado); }
+.chips-trib { display: flex; flex-wrap: wrap; gap: .35rem; }
+.trib { font-size: .8rem; font-weight: 600; padding: .2rem .6rem; border-radius: 999px; border: 1px solid var(--borda); color: var(--texto-apagado); opacity: .75; }
+.trib.tem { background: var(--laranja); border-color: var(--laranja); color: #1f0e00; opacity: 1; }
+.tabela tr.linha-tem td:first-child { box-shadow: inset 3px 0 0 var(--laranja); font-weight: 600; }
 .rodape { border-top: 1px solid var(--borda); color: var(--texto-apagado); font-size: .85rem; }
 .rodape p { max-width: 1080px; margin: 0 auto; padding: 1.5rem; }
 
